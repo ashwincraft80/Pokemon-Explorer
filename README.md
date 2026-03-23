@@ -46,24 +46,6 @@ This app uses the public PokeAPI endpoints:
 
 No API key is required.
 
-## How to Run
-
-Because the app fetches remote API data, the most reliable way to preview it is with a small local server.
-
-### Option 1: Python
-
-```bash
-cd "/Users/ashwinmaurya/Documents/New project"
-python3 -m http.server 8000
-```
-
-Then open:
-
-`http://127.0.0.1:8000/index.html`
-
-### Option 2: Open directly
-
-You can try opening `index.html` directly in a browser, but some browsers restrict `file://` pages when they make network requests. If that happens, use the local server command above.
 
 ## Local Storage Keys
 

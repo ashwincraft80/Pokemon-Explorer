@@ -2,6 +2,7 @@
 
 Standalone vanilla web app built with:
 
+
 - HTML
 - CSS
 - JavaScript
@@ -9,13 +10,13 @@ Standalone vanilla web app built with:
 
 ## Files
 
-```text
+
 pokemon-explorer/
 ├── index.html
 ├── style.css
 ├── app.js
 └── README.md
-```
+
 
 ## Preview
 
@@ -29,11 +30,3 @@ python3 -m http.server 8000
 Then open:
 
 `http://127.0.0.1:8000/index.html`
-
-## Notes
-
-- No framework
-- No build tools
-- Uses `localStorage` for theme and favorites
-- Uses `IntersectionObserver` for infinite scroll
-- Uses `Array.map()`, `Array.filter()`, `Array.sort()`, and `Array.find()` for data operations

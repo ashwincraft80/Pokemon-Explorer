@@ -8,10 +8,11 @@ Standalone vanilla web app built with:
 - JavaScript
 - [PokeAPI](https://pokeapi.co)
 
+  
+
 ## Files
 
-
-pokemon-explorer/
+POKEMON EXPLORER/
 ├── index.html
 ├── style.css
 ├── app.js
@@ -25,7 +26,7 @@ Run this from the project root:
 ```bash
 cd "/Users/ashwinmaurya/Documents/New project/pokemon-explorer"
 python3 -m http.server 8000
-```
+
 
 Then open:
 

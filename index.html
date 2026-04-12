@@ -6,149 +6,93 @@
   <title>Pokemon Explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Syne:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Syne:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="site-header">
-      <div class="brand">
-        <span class="brand__orb" aria-hidden="true"></span>
-        <div>
-          <p class="brand__eyebrow">Pokédex Reimagined</p>
-          <h1 class="brand__title">Pokemon Explorer</h1>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <button class="icon-button" id="favoritesToggle" type="button" aria-expanded="false" aria-controls="favoritesPanel">
-          <span aria-hidden="true">♥</span>
-          <span>Favorites</span>
-        </button>
-        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">
-          <span id="themeIcon" aria-hidden="true">☀️</span>
-        </button>
-      </div>
-    </header>
-
-    <aside class="favorites-panel" id="favoritesPanel" aria-hidden="true">
-      <div class="favorites-panel__header">
-        <div>
-          <p class="favorites-panel__eyebrow">Quick Team</p>
-          <h2>Favorite Pokemon</h2>
-        </div>
-        <button class="ghost-button" id="clearFavorites" type="button">Clear all</button>
-      </div>
-      <div class="favorites-panel__content" id="favoritesContent"></div>
-    </aside>
-
-    <main>
-      <section class="hero">
-        <div class="hero__content">
-          <p class="hero__eyebrow">Live from PokéAPI</p>
-          <h2 class="hero__title">Discover every Pokémon with blazing-fast search, filters, and favorites.</h2>
-          <p class="hero__subtitle">Browse the full national roster, pop open detailed stat views, and build your shortlist as the data streams in.</p>
-        </div>
-
-        <div class="search-box">
-          <label class="sr-only" for="searchInput">Search Pokemon by name</label>
-          <input id="searchInput" type="search" placeholder="Search by name..." autocomplete="off">
-          <button id="clearSearch" class="search-box__clear" type="button" aria-label="Clear search">✕</button>
-        </div>
-      </section>
-
-      <section class="controls">
-        <div class="controls__group">
-          <label for="typeFilter">Type</label>
-          <select id="typeFilter">
-            <option value="all">All types</option>
-            <option value="fire">Fire</option>
-            <option value="water">Water</option>
-            <option value="grass">Grass</option>
-            <option value="electric">Electric</option>
-            <option value="psychic">Psychic</option>
-            <option value="ice">Ice</option>
-            <option value="dragon">Dragon</option>
-            <option value="dark">Dark</option>
-            <option value="fairy">Fairy</option>
-            <option value="fighting">Fighting</option>
-            <option value="poison">Poison</option>
-            <option value="ground">Ground</option>
-            <option value="flying">Flying</option>
-            <option value="bug">Bug</option>
-            <option value="rock">Rock</option>
-            <option value="ghost">Ghost</option>
-            <option value="steel">Steel</option>
-            <option value="normal">Normal</option>
-          </select>
-        </div>
-
-        <div class="controls__group">
-          <label for="sortSelect">Sort</label>
-          <select id="sortSelect">
-            <option value="id-asc">ID low→high</option>
-            <option value="id-desc">ID high→low</option>
-            <option value="name-asc">Name A→Z</option>
-            <option value="name-desc">Name Z→A</option>
-            <option value="hp-desc">HP highest</option>
-            <option value="attack-desc">Attack highest</option>
-          </select>
-        </div>
-
-        <p class="results-count" id="resultsCount">Loading Pokemon...</p>
-      </section>
-
-      <section class="status-wrap">
-        <div class="error-box hidden" id="errorBox" role="alert">
-          <p id="errorMessage">Something went wrong while loading Pokémon.</p>
-          <button class="primary-button" id="retryButton" type="button">Retry</button>
-        </div>
-      </section>
-
-      <section class="card-grid skeleton-grid" id="skeletonGrid" aria-hidden="true"></section>
-      <section class="card-grid" id="pokemonGrid" aria-live="polite"></section>
-
-      <div class="load-more hidden" id="loadMore">
-        <span class="spinner" aria-hidden="true"></span>
-        <span>Loading more...</span>
-      </div>
-
-      <div id="sentinel" aria-hidden="true"></div>
-    </main>
-  </div>
-
-  <div class="modal-overlay hidden" id="modalOverlay">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal__close" id="modalClose" type="button" aria-label="Close details">✕</button>
-      <div class="modal__media">
-        <img id="modalImage" src="" alt="">
-      </div>
-      <div class="modal__body">
-        <div class="modal__header">
-          <div>
-            <p class="modal__id" id="modalId"></p>
-            <h3 id="modalTitle"></h3>
-          </div>
-          <button class="primary-button" id="modalFavoriteButton" type="button"></button>
-        </div>
-
-        <div class="type-list" id="modalTypes"></div>
-
-        <div class="modal__metrics">
-          <div>
-            <span>Height</span>
-            <strong id="modalHeight"></strong>
-          </div>
-          <div>
-            <span>Weight</span>
-            <strong id="modalWeight"></strong>
-          </div>
-        </div>
-
-        <div class="stats-list" id="modalStats"></div>
-      </div>
+  <header>
+    <h1><span class="logo"></span> Pokemon Explorer</h1>
+    <div>
+      <button id="favBtn">♥ Favorites</button>
+      <button id="themeBtn">☀️</button>
     </div>
-  </div>
+  </header>
+
+  <aside id="favPanel" class="panel">
+    <div class="panel-head">
+      <h2>Favorites</h2>
+      <button id="clearFavBtn">Clear</button>
+    </div>
+    <div id="favList"></div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <p>Live from PokeAPI</p>
+      <h2>Search, filter, sort, and save your favorite Pokemon.</h2>
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="Search Pokemon...">
+        <button id="clearSearch">✕</button>
+      </div>
+    </section>
+
+    <section class="controls">
+      <select id="typeSelect">
+        <option value="all">All types</option>
+        <option value="fire">Fire</option>
+        <option value="water">Water</option>
+        <option value="grass">Grass</option>
+        <option value="electric">Electric</option>
+        <option value="psychic">Psychic</option>
+        <option value="ice">Ice</option>
+        <option value="dragon">Dragon</option>
+        <option value="dark">Dark</option>
+        <option value="fairy">Fairy</option>
+        <option value="fighting">Fighting</option>
+        <option value="poison">Poison</option>
+        <option value="ground">Ground</option>
+        <option value="flying">Flying</option>
+        <option value="bug">Bug</option>
+        <option value="rock">Rock</option>
+        <option value="ghost">Ghost</option>
+        <option value="steel">Steel</option>
+        <option value="normal">Normal</option>
+      </select>
+
+      <select id="sortSelect">
+        <option value="id-asc">ID low→high</option>
+        <option value="id-desc">ID high→low</option>
+        <option value="name-asc">Name A→Z</option>
+        <option value="name-desc">Name Z→A</option>
+        <option value="hp-desc">HP highest</option>
+        <option value="attack-desc">Attack highest</option>
+      </select>
+
+      <p id="count">Loading...</p>
+    </section>
+
+    <section id="error" class="error hidden">
+      <p>Could not load Pokemon.</p>
+      <button id="retryBtn">Retry</button>
+    </section>
+
+    <section id="skeletons" class="grid"></section>
+    <section id="grid" class="grid"></section>
+    <p id="loadingMore" class="hidden">Loading more...</p>
+    <div id="sentinel"></div>
+  </main>
+
+  <section id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button id="closeModal">✕</button>
+      <img id="modalImg" alt="">
+      <h2 id="modalName"></h2>
+      <p id="modalMeta"></p>
+      <div id="modalTypes"></div>
+      <button id="modalFavBtn"></button>
+      <div id="modalStats"></div>
+    </div>
+  </section>
 
   <script src="app.js"></script>
 </body>
